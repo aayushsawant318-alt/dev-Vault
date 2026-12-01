@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech & Smartphone Comparison Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">📱 TechCompare<span class="highlight">Pro</span></div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search phones by name or brand...">
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            
+            <div class="filter-group">
+                <label>Brand</label>
+                <div class="checkbox-list">
+                    <label><input type="checkbox" class="brand-filter" value="Apple"> Apple</label>
+                    <label><input type="checkbox" class="brand-filter" value="Samsung"> Samsung</label>
+                    <label><input type="checkbox" class="brand-filter" value="Google"> Google</label>
+                    <label><input type="checkbox" class="brand-filter" value="iQOO"> iQOO</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Max Price: $<span id="priceVal">1500</span></label>
+                <input type="range" id="priceRange" min="500" max="1500" step="50" value="1500">
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <section class="content-area">
+            <div class="results-info">
+                <span id="resultCount">Showing devices</span>
+            </div>
+            <div class="phone-grid" id="phoneGrid">
+                <!-- Dynamically populated via script.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Comparison Tray -->
+    <div class="compare-tray" id="compareTray">
+        <div class="tray-content">
+            <span>Compare (<span id="compareCount">0</span>/4)</span>
+            <div class="tray-items" id="trayItems"></div>
+            <button id="compareBtn" class="btn-primary" disabled>Open Comparison Matrix</button>
+        </div>
+    </div>
+
+    <!-- Comparison Modal / Overlay -->
+    <div class="modal" id="compareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Side-by-Side Comparison</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Comparison Table generated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
